@@ -1,0 +1,51 @@
+@charset "utf-8";
+body {  }
+
+.gameArea { position: relative; margin: 0 auto; width: 100%; max-width: 414px; height: 300px; overflow: hidden;background:url(../images/finsh01_backGround.jpg) top center repeat-x  ; }
+.gameArea .gameBackground {  position: absolute;top:0; left: 0;width: 4000px; height: 300px; text-align: right; background:url(../images/background01.jpg) top center repeat-x  ;z-index: 1 ; }
+.gameArea .gameBackground .finshBase { display: inline-block; width: 300px; height: 100%; background: url(../images/finsh01.jpg)}
+.gameArea .finshWindow { display: none; position: absolute;top:0; left: 0; width: 100%; height: 300px; text-align: center; background: rgba(0,0,0,0.5);z-index: 99 }
+.gameArea .finshWindow img { margin: 10px auto 0 auto; }
+.gameArea .finshWindow .reStart { display: inline-block; margin: 0 auto; width: 50%; height: auto; font: bold 20px/24px "arial","微軟正黑體"; content: #000; background:#fff }
+
+.gameArea .scoreBoard{ display: inline-block; position: absolute; top: 5px; left: 0; width: 100%; height: 50px; text-align: left; z-index: 80}
+.gameArea .scoreBoard img { vertical-align: bottom; }
+.gameArea .scoreBoard span img { display: inline-block; margin: 0 5px; width: auto; height: 60%; }
+.gameArea .scoreBoard .life {margin: 0 0 0 10px;}
+
+.gameArea .item,
+.gameArea .itemImpactedAnimationUse { display: inline-block; width: 80px; height: 80px;z-index: 10; background: url(../images/item01.png) top left;}
+.gameArea .item1 {position: absolute; top: 53%; left: 400px;-webkit-animation: moboStand 0.6s steps(2) infinite;}
+@-webkit-keyframes moboStand {
+  from { background-position:0 0px; }
+  to { background-position: -160px 0px; }
+}
+
+
+
+
+.gameArea .itemImpactedAnimationUse {position: absolute; top:0; left: 0;-webkit-animation: itemImpactedAnimationUse 1s infinite;}
+@-webkit-keyframes itemImpactedAnimationUse {
+  from { transform: rotate(0deg);  }
+  to {  transform: rotate(360deg); top:-60px; left: 200px }
+}
+
+.mobo { position: absolute; top:54%; left: 10%; width: 80px; height: 80px; z-index: 10}
+.moboStand { background:url(../images/mobo_stand.png);-webkit-animation: moboStand 0.6s steps(2) infinite; }
+.moboJump { background:url(../images/mobo_jump.png); }
+
+
+@-webkit-keyframes moboStand {
+  from { background-position:0 0px; }
+  to { background-position: -160px 0px; }
+}
+
+.moboWalk { background:url(../images/mobo_walk.png);-webkit-animation: moboWalk 0.6s steps(3) infinite; }
+@-webkit-keyframes moboWalk {
+  from { background-position:0 0px; }
+  to { background-position: -240px 0px; }
+}
+
+
+.gamePad { position: relative; margin: 0 auto; width: 100%; max-width: 414px; min-height: 336px;background: url(../images/gamePadBackground.jpg) top center no-repeat; }
+.gamePad .jump { margin: 0 auto; width: 217px; height: 239px; background: url(../images/bottonA.png) top center no-repeat;}

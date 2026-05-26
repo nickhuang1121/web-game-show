@@ -1,0 +1,32 @@
+@import url(https://fonts.googleapis.com/earlyaccess/notosanstc.css);
+* { box-sizing: border-box; }
+body{ background: #333; }
+
+.contentBase{ position: relative; margin: 0 auto; width: 100%; max-width: 414px; height: 736px; max-height: 90vh;
+ overflow: hidden; background:url(../images/bg.jpg) top center repeat;  }
+
+.contentBase {  -webkit-animation: topButton 20s  infinite /*alternate*/ ;animation: topButton 20s  infinite /*alternate;*/ }
+@-webkit-keyframes topButton {
+  from { background-position: 0 0; }
+  to { background-position:  0 1000px; }
+}
+@keyframes topButton {
+  from { background-position: 0 0; }
+  to { background-position:  0 1000px; }
+}
+
+.uiBase { position: absolute; top:0; left: 0; width: 100%; height: 100%;/* background: rgba(255,255,255,0.5*/ }
+.uiBaseBottom { position: absolute; bottom:0; padding:10px; }
+.uiBaseBottom > div { display: inline-block;  }
+
+.bulletNum a { font: 40px/1em "arial"; color: #fff;opacity: 0.5;}
+.bulletCover { position: relative; width: 200px; height: 50px;}
+.bulletCover img { position: relative; z-index: 2; }
+.bulletCover .color { margin:10px 0 0 0; width: 100%; height: 37px; background:url(../images/bullet.gif) top right repeat-x; z-index: 1 }
+
+@media only screen and (max-width: 500px) {
+
+
+}
+
+

@@ -1,0 +1,56 @@
+@import url(https://fonts.googleapis.com/earlyaccess/notosanstc.css);
+* { box-sizing: border-box; }
+body{ background: #580b6d; }
+
+.contentBase{ margin: 0 auto; position: relative; width: 100%; max-width: 414px; height: 736px; overflow: hidden; background: url(../images/bg.jpg) top center no-repeat; }
+
+.gameBase { display:none ; position: relative;width: 100%; max-width: 414px; height: 100%; }
+.gameBase .mobo { position: absolute; top:0; left: 0; width: auto; height: auto; }
+.gameBase .mobo img { transition: .5S }
+.gameBase .mobo.dirRight img{ transform: scaleX(-1); }
+
+.gameBase .cake { position: absolute; top:100px; left: 0; width: 50px; height: 50px; z-index: 10;}
+.player { position: absolute; display: inline-block; bottom: 10%; left: 30%; width: auto; height: auto; }
+
+.scoreBase { position: absolute; top:0; left: 0; width: 100%; text-align: center; height: auto; z-index: 50; }
+.scoreBase .score ,
+.scoreBase .time{ display: inline-block; margin: 5px 0 0 5px; padding: 5px 10px ; width: auto; border-radius: 99em; background: rgba(255,255,255,0.5) }
+
+
+.scoreBase .scoreNum,
+.scoreBase .timeNum { font: 700 40px/1em "Noto Sans TC";color: #530969; }
+
+
+.contralBase { position: absolute; bottom: 10%; left: 0; width: 100%; z-index: 19 }
+.contralBase > div { display: inline-block; width: 50%; }
+.coverBase { position: relative; }
+.coverBase img { width: 100%; }
+.startButton { position: absolute; bottom:10%; left: 0; ; width: 100%; text-align: center; }
+.startButton img { width: 296px;transition: .5s}
+.startButton img:hover { transform: translateY(-10px); }
+
+
+.endBase { display: none; position: absolute; top:0; left:0; padding-top: 20%; width: 100%; height: 100%;overflow: hidden;  z-index: 20; background:rgba(0,0,0,0.8); z-index: 10 }
+.endScore { margin: 0 auto; padding: 5%; width: 80%; text-align: center; border-radius: 20px; background: #fff; }
+.endScore p { font: 700 30px/1em "Noto Sans TC";color: #fa7ac9;  }
+
+.endScore span { font: 700 80px/1em "Noto Sans TC";color: #555;  }
+.endScore span.small { font-size: 20px; line-height: 80px; } 
+.effact1 { position: absolute; top:-68%; left: -125%; z-index: -1 }
+
+.effact1 img{cursor: pointer;animation: cardFly 10s infinite ; border: 5px dotted #000; opacity: 0.1}
+@-webkit-keyframes cardFly {
+  0% { transform: rotate(0deg)}
+ 
+  100% {  transform: rotate(360deg) }
+}
+
+
+
+.contralBase > div.mobile { display: none; }
+@media only screen and (max-width: 500px) {
+.contralBase > div.mobile { display: inline-block; }
+
+}
+
+

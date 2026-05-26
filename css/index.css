@@ -1,0 +1,228 @@
+@charset "utf-8";
+
+:root {
+    --bg: #f5f7fb;
+    --panel: #ffffff;
+    --ink: #151a23;
+    --muted: #667085;
+    --line: #d9dee8;
+    --accent: #e5484d;
+    --accentDark: #b4232a;
+    --blue: #2457d6;
+    --green: #168a5b;
+    --gold: #b7791f;
+    --shadow: 0 18px 44px rgba(21, 26, 35, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    color: var(--ink);
+    background:
+        linear-gradient(180deg, rgba(36, 87, 214, 0.08), rgba(245, 247, 251, 0) 360px),
+        var(--bg);
+}
+
+.page {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 56px 0 72px;
+}
+
+.pageHeader {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 34px;
+}
+
+.label {
+    width: fit-content;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--blue);
+    background: rgba(255, 255, 255, 0.72);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+h1 {
+    font-size: clamp(38px, 6vw, 72px);
+    line-height: 1.02;
+    font-weight: 900;
+}
+
+.intro {
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.gameGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.gameCard {
+    display: grid;
+    grid-template-columns: minmax(220px, 44%) 1fr;
+    min-height: 292px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+}
+
+.gameCard:first-child {
+    grid-column: 1 / -1;
+}
+
+.gameCard:first-child .videoFrame {
+    aspect-ratio: 16 / 9;
+}
+
+.videoFrame {
+    position: relative;
+    min-height: 240px;
+    background: #0e1117;
+}
+
+.videoFrame video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: inherit;
+    object-fit: contain;
+    background: #0e1117;
+}
+
+.cardContent {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 30px;
+}
+
+.gameType {
+    width: fit-content;
+    padding: 7px 10px;
+    border-radius: 999px;
+    color: var(--green);
+    background: rgba(22, 138, 91, 0.1);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.gameCard:nth-child(2) .gameType,
+.gameCard:nth-child(5) .gameType {
+    color: var(--gold);
+    background: rgba(183, 121, 31, 0.12);
+}
+
+.gameCard:nth-child(3) .gameType {
+    color: var(--accentDark);
+    background: rgba(229, 72, 77, 0.1);
+}
+
+.gameCard:nth-child(4) .gameType {
+    color: var(--blue);
+    background: rgba(36, 87, 214, 0.1);
+}
+
+h2 {
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 900;
+}
+
+.playLink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    min-width: 132px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 8px;
+    color: #ffffff;
+    background: var(--accent);
+    font-size: 15px;
+    font-weight: 800;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.playLink:hover,
+.playLink:focus {
+    color: #ffffff;
+    background: var(--accentDark);
+    box-shadow: 0 12px 24px rgba(180, 35, 42, 0.24);
+    transform: translateY(-2px);
+}
+
+.playLink:focus-visible {
+    outline: 3px solid rgba(36, 87, 214, 0.3);
+    outline-offset: 3px;
+}
+
+@media (max-width: 980px) {
+    .gameGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .gameCard,
+    .gameCard:first-child {
+        grid-column: auto;
+        grid-template-columns: minmax(220px, 40%) 1fr;
+    }
+}
+
+@media (max-width: 680px) {
+    .page {
+        width: min(100% - 28px, 520px);
+        padding: 34px 0 48px;
+    }
+
+    .pageHeader {
+        margin-bottom: 24px;
+    }
+
+    h1 {
+        font-size: 42px;
+    }
+
+    .intro {
+        font-size: 16px;
+    }
+
+    .gameCard,
+    .gameCard:first-child {
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+
+    .videoFrame,
+    .gameCard:first-child .videoFrame {
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+    }
+
+    .videoFrame video {
+        min-height: 0;
+    }
+
+    .cardContent {
+        padding: 22px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+}
